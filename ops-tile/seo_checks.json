@@ -1,0 +1,218 @@
+[
+ {
+  "date": "2026-11-02",
+  "metric": "title_pct",
+  "value": 5,
+  "detail": "1 of 20 pages has a real title"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "desc_pct",
+  "value": 5,
+  "detail": "1 of 20 pages has a real meta description"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "canonical_pct",
+  "value": 0,
+  "detail": "0 of 20 pages"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "og_pct",
+  "value": 0,
+  "detail": "0 of 20 pages"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "schema_pct",
+  "value": 0,
+  "detail": "Homepage has no LocalBusiness structured data"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "sitemap",
+  "value": 0,
+  "detail": "No sitemap.xml"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "robots",
+  "value": 0,
+  "detail": "No robots.txt"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "alt_pct",
+  "value": 71,
+  "detail": "135 of 191 images have alt text"
+ },
+ {
+  "date": "2026-11-02",
+  "metric": "health",
+  "value": 10,
+  "detail": "Average of the 8 checks above"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "title_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a specific title"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "desc_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a real meta description"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "canonical_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html head tag not visible in fetch, counted as not confirmed"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "og_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html og tags not visible in fetch, counted as not confirmed"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "schema_pct",
+  "value": 0,
+  "detail": "Carried forward, not verifiable by fetch (JSON-LD not visible in converted text)"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "sitemap",
+  "value": 100,
+  "detail": "sitemap.xml exists with 19 URLs"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "robots",
+  "value": 100,
+  "detail": "robots.txt exists with real directives and a Sitemap line"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "alt_pct",
+  "value": 76,
+  "detail": "84 of 111 visible images have alt text (washpass.html, service.html, detail_service.html lack most); counted from converted text"
+ },
+ {
+  "date": "2026-11-07",
+  "metric": "health",
+  "value": 83,
+  "detail": "Average of the 8 checks above"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "title_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a specific title"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "desc_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a real meta description"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "canonical_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html head tags not visible in fetch, counted as not confirmed"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "og_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html og tags not visible in fetch, counted as not confirmed"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "schema_pct",
+  "value": 0,
+  "detail": "Carried forward, not verifiable by fetch (JSON-LD not visible in converted text)"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "sitemap",
+  "value": 100,
+  "detail": "sitemap.xml exists with 19 URLs (employment.html not listed)"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "robots",
+  "value": 100,
+  "detail": "robots.txt exists with real directives and a Sitemap line"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "alt_pct",
+  "value": 76,
+  "detail": "Carried forward, not verifiable by fetch (image alt attributes not countable in converted text)"
+ },
+ {
+  "date": "2026-11-25",
+  "metric": "health",
+  "value": 83,
+  "detail": "Average of the 8 checks above"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "title_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a specific title (read from stored copies dated 2026-11-07 to 2026-12-11)"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "desc_pct",
+  "value": 100,
+  "detail": "20 of 20 pages have a real meta description"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "canonical_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html has no canonical"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "og_pct",
+  "value": 95,
+  "detail": "19 of 20 pages confirmed; employment.html has no og tags"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "schema_pct",
+  "value": 0,
+  "detail": "Carried forward, not verifiable by fetch (JSON-LD not visible in converted text)"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "sitemap",
+  "value": 100,
+  "detail": "sitemap.xml exists with 19 URLs (employment.html not listed)"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "robots",
+  "value": 100,
+  "detail": "robots.txt exists with real directives and a Sitemap line"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "alt_pct",
+  "value": 74,
+  "detail": "76 of 103 images shown in converted text have alt text; washpass.html (21), service.html (3) and detail_service.html (3) lack it; logos may be hidden, so approximate"
+ },
+ {
+  "date": "2026-12-15",
+  "metric": "health",
+  "value": 83,
+  "detail": "Average of the 8 checks above"
+ }
+]
