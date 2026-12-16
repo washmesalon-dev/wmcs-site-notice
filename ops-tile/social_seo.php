@@ -22,7 +22,9 @@ function ops_require_login(): void
 ops_require_login();
 
 // ---- 2. Setup -----------------------------------------------------------
-$DB_PATH = __DIR__ . '/social_seo.sqlite'; // better: a path outside the web root
+$CONFIG_FILE = __DIR__ . '/../social_seo_config.php'; // same file the cron script uses
+$CFG     = is_file($CONFIG_FILE) ? (require $CONFIG_FILE) : [];
+$DB_PATH = (string)($CFG['db_path'] ?? (__DIR__ . '/social_seo.sqlite')); // better: outside the web root
 $SEED    = __DIR__ . '/seo_checks.json';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -45,6 +47,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS ranks(id INTEGER PRIMARY KEY, d TEXT NOT N
 $db->exec('CREATE TABLE IF NOT EXISTS social(id INTEGER PRIMARY KEY, d TEXT NOT NULL, platform TEXT NOT NULL, followers INTEGER NOT NULL)');
 $db->exec('CREATE TABLE IF NOT EXISTS seo_checks(d TEXT NOT NULL, metric TEXT NOT NULL, value INTEGER NOT NULL, detail TEXT NOT NULL, PRIMARY KEY(d, metric))');
 $db->exec('CREATE TABLE IF NOT EXISTS fixes(id TEXT PRIMARY KEY, done INTEGER NOT NULL)');
+$db->exec('CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, started TEXT NOT NULL, task TEXT NOT NULL, ok INTEGER NOT NULL, msg TEXT NOT NULL)');
 
 if ((int)$db->query('SELECT COUNT(*) FROM seo_checks')->fetchColumn() === 0 && is_file($SEED)) {
     $rows = json_decode((string)file_get_contents($SEED), true);
@@ -199,6 +202,7 @@ $fixes = [
 $doneFix = [];
 foreach ($db->query('SELECT id,done FROM fixes') as $r) { $doneFix[$r['id']] = (int)$r['done']; }
 
+$lastRuns = $db->query('SELECT task, ok, msg, started FROM runs WHERE id IN (SELECT MAX(id) FROM runs GROUP BY task) ORDER BY task')->fetchAll();
 $rev  = $db->query('SELECT * FROM reviews ORDER BY d DESC, id DESC')->fetchAll();
 $rank = $db->query('SELECT * FROM ranks ORDER BY d DESC, id DESC')->fetchAll();
 $soc  = $db->query('SELECT * FROM social ORDER BY d DESC, id DESC')->fetchAll();
@@ -262,6 +266,8 @@ svg{width:100%;height:auto;display:block}.empty{color:var(--mute);font-size:13px
 <header><h1>Social Media and SEO</h1><div class="sub">washmecarsalon.com &middot; WashMe Car Salon &amp; Lube, San Antonio</div></header>
 <main>
 <?php if ($flash !== ''): ?><div class="banner" role="status"><?= h($flash) ?></div><?php endif; ?>
+<?php if ($lastRuns): ?><div class="banner" style="border-left-color:<?= array_sum(array_column($lastRuns, 'ok')) === count($lastRuns) ? '#17803d' : '#c62828' ?>">Automatic refresh:
+<?php foreach ($lastRuns as $r): ?><b><?= h($r['task']) ?></b> <?= $r['ok'] ? 'ok' : 'FAILED' ?> (<?= h(substr($r['started'], 0, 16)) ?>) &mdash; <?= h($r['msg']) ?>. <?php endforeach; ?></div><?php endif; ?>
 <?php if ($ageDays > 2): ?><div class="banner">Website readings are <?= (int)$ageDays ?> days old (latest <?= h($latestDate) ?>).</div><?php endif; ?>
 
 <section class="card">
