@@ -7,7 +7,8 @@ declare(strict_types=1);
  * 1. Site checks: reads the live pages' raw HTML and writes today's 8 SEO checks + health.
  * 2. Google reviews: rating and review count from the Places API (needs API key + place id).
  * 3. Google rank: top search phrases and average position from the Search Console API
- *    (needs a read-only service account added to the Search Console property).
+ *    (uses a stored OAuth refresh token for a read-only Search Console scope; run
+ *    oauth_authorize.php once, from your own computer, to obtain it -- see README.md).
  * Read-only toward the website and Google. Steps whose settings are missing are skipped and logged.
  */
 
@@ -190,23 +191,30 @@ try {
 }
 
 // ================= 3. Search Console rank =================
-function b64url(string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); }
+// Auth: a stored OAuth refresh token (installed-app / loopback flow), not a service-account
+// key file -- this project's Google Cloud org blocks service-account key creation.
+// Run oauth_authorize.php once, from your own computer, to obtain sc_oauth_refresh_token.
 try {
-    $saPath = (string)($cfg['sc_service_account_json'] ?? ''); $scSite = (string)($cfg['sc_site'] ?? '');
-    if ($saPath === '' || $scSite === '' || !is_file($saPath)) {
-        log_run($db, 'rank', true, 'skipped: service account file or sc_site not set');
+    $clientId = (string)($cfg['sc_oauth_client_id'] ?? '');
+    $clientSecret = (string)($cfg['sc_oauth_client_secret'] ?? '');
+    $refreshToken = (string)($cfg['sc_oauth_refresh_token'] ?? '');
+    $scSite = (string)($cfg['sc_site'] ?? '');
+    if ($clientId === '' || $clientSecret === '' || $refreshToken === '' || $scSite === '') {
+        log_run($db, 'rank', true, 'skipped: sc_oauth_client_id/secret/refresh_token or sc_site not set');
     } else {
-        $sa = json_decode((string)file_get_contents($saPath), true);
-        if (!isset($sa['client_email'], $sa['private_key'])) { throw new RuntimeException('Service account file is not valid'); }
-        $now = time();
-        $unsigned = b64url((string)json_encode(['alg' => 'RS256', 'typ' => 'JWT'])) . '.' . b64url((string)json_encode([
-            'iss' => $sa['client_email'], 'scope' => 'https://www.googleapis.com/auth/webmasters.readonly',
-            'aud' => 'https://oauth2.googleapis.com/token', 'iat' => $now, 'exp' => $now + 3000]));
-        if (!openssl_sign($unsigned, $sig, $sa['private_key'], OPENSSL_ALGO_SHA256)) { throw new RuntimeException('Could not sign token'); }
         [$tc, $tb] = http('https://oauth2.googleapis.com/token', [CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => http_build_query(['grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion' => $unsigned . '.' . b64url($sig)])]);
-        $tok = json_decode($tb, true)['access_token'] ?? '';
-        if ($tc !== 200 || $tok === '') { throw new RuntimeException("Google token HTTP $tc"); }
+            CURLOPT_POSTFIELDS => http_build_query([
+                'client_id' => $clientId,
+                'client_secret' => $clientSecret,
+                'refresh_token' => $refreshToken,
+                'grant_type' => 'refresh_token',
+            ])]);
+        $tj = json_decode($tb, true);
+        $tok = $tj['access_token'] ?? '';
+        if ($tc !== 200 || $tok === '') {
+            throw new RuntimeException("Google token HTTP $tc: " . mb_substr((string)($tj['error_description'] ?? $tj['error'] ?? ''), 0, 200)
+                . ' (refresh token may be revoked -- rerun oauth_authorize.php)');
+        }
         $end = date('Y-m-d', strtotime('-2 days')); $start = date('Y-m-d', strtotime('-29 days'));
         [$qc, $qb] = http('https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode($scSite) . '/searchAnalytics/query', [
             CURLOPT_POST => true,
@@ -215,7 +223,7 @@ try {
         ]);
         $q = json_decode($qb, true);
         if ($qc !== 200) {
-            throw new RuntimeException("Search Console HTTP $qc: " . mb_substr((string)($q['error']['message'] ?? ''), 0, 200) . ' (is the service account added as a user of the property?)');
+            throw new RuntimeException("Search Console HTTP $qc: " . mb_substr((string)($q['error']['message'] ?? ''), 0, 200) . ' (is the signed-in Google account a verified user of this Search Console property?)');
         }
         $rows = $q['rows'] ?? [];
         if (!$rows) {

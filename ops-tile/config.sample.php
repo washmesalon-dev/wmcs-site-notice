@@ -9,10 +9,15 @@ return [
     'places_api_key' => '',
     'place_id'       => 'ChIJ0T7U3eBcXIYRqFB6dK5D6Mc',
 
-    // Search Console: service account JSON key file (outside web root) whose email you added
-    // as a user (Restricted is enough) in Search Console > Settings > Users and permissions.
-    'sc_service_account_json' => '/home/USER/private/search-console-reader.json',
-    'sc_site'                 => 'https://www.washmecarsalon.com/',
+    // Search Console: OAuth client (Desktop app type) + a refresh token for the Google account
+    // that is a verified user of this Search Console property. Run oauth_authorize.php once,
+    // from your own computer (not the server), to get the refresh token -- see README.md.
+    // This project's Google Cloud org blocks service-account key file creation, so this uses
+    // the account's own OAuth consent instead of a service-account JSON key.
+    'sc_oauth_client_id'     => '',   // from Google Cloud Console > APIs & Services > Credentials
+    'sc_oauth_client_secret' => '',   // same place; keep this file private
+    'sc_oauth_refresh_token' => '',   // printed once by oauth_authorize.php
+    'sc_site'                => 'https://www.washmecarsalon.com/',
 
     'alert_email' => '', // optional: emailed if a step fails
 ];
