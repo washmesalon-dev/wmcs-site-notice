@@ -1,5 +1,13 @@
 # Social Media and SEO tile (PHP 8.x)
 
+**Superseded, 2026-12-16.** This standalone tile is no longer the active version: its
+automation (site checks, Google reviews, OAuth-based Search Console rank) was ported into
+the real ops app's permission-gated SEO tile, `portal/Seo/` on `wmcs-ops-portal`'s
+`feature/wmcs-seo-daily-check` branch, using that app's own MySQL tables and login/role
+system instead of the standalone SQLite file described below. Nothing in this folder is
+deployed or scheduled; it is kept here for reference only. See `wmcs-ops-portal`'s
+`docs/WMCS-SEO-daily-check.md` for current status.
+
 Files: `social_seo.php` (the whole tile) and `seo_checks.json` (seed history of site checks).
 
 ## Install
